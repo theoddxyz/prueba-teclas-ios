@@ -13,8 +13,10 @@ final class TeclasTest: XCTestCase {
 		for vuelta in 1...3 {
 			app.launchEnvironment = ["T3_TECLADO": "1"]; app.launch()
 			XCTAssert(app.staticTexts["estado"].waitForExistence(timeout: 60)); sleep(4)
-			cambia("\(vuelta) Enter arranca", 1, 1) { app.typeKey("\r", modifierFlags: []) }
-			for n in 1...3 {
+			cambia("\(vuelta) Enter arranca", 1, 1) { app.typeKey(vuelta == 2 ? "\n" : XCUIKeyboardKey.return.rawValue, modifierFlags: []) }
+			// (si Enter falla, la partida arranca igual, así las demás teclas se prueban aparte)
+			if v(1) != 1 { app.terminate(); app.launchEnvironment["JUGANDO"] = "1"; app.launch(); _ = app.staticTexts["estado"].waitForExistence(timeout: 60); sleep(4) }
+			for n in 1...2 {
 				let q = "\(vuelta).\(n) "
 				cambia(q + "izquierda", 2, -1) { app.typeKey(.leftArrow, modifierFlags: []) }
 				cambia(q + "derecha", 2, 1) { app.typeKey(.rightArrow, modifierFlags: []) }

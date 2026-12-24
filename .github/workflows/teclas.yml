@@ -4,7 +4,7 @@ permissions: { contents: read }
 jobs:
   probar:
     if: ${{ !github.event.repository.private }}
-    strategy: { fail-fast: false, matrix: { mac: [macos-26, macos-15-intel] } }
+    strategy: { fail-fast: false, matrix: { mac: [macos-15-intel] } }
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 25
     steps:

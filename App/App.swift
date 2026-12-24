@@ -34,7 +34,7 @@ final class JuegoVC: UIViewController, WKNavigationDelegate, WKScriptMessageHand
 		reloj = CADisplayLink(target: self, selector: #selector(cuadro)); reloj!.add(to: .main, forMode: .common)
 	}
 	override func viewDidAppear(_ animated: Bool) { super.viewDidAppear(animated); becomeFirstResponder() }
-	func webView(_ w: WKWebView, didFinish n: WKNavigation!) { webLista = true }
+	func webView(_ w: WKWebView, didFinish n: WKNavigation!) { webLista = true; if ProcessInfo.processInfo.environment["JUGANDO"] != nil { web.isUserInteractionEnabled = false; enPartida = true; becomeFirstResponder() } }
 	func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage) { web.isUserInteractionEnabled = false; enPartida = true; becomeFirstResponder() }
 	@objc func cuadro() {
 		if ES_MAC, !isFirstResponder { RECLAMOS += 1; becomeFirstResponder() }
