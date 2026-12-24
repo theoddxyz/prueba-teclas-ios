@@ -1,0 +1,18 @@
+name: teclas
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  probar:
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen generate
+      - name: Compilar y apretar las teclas
+        run: |
+          D=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPad' in x['name']][-1])")
+          set -o pipefail
+          xcodebuild test -project Teclas.xcodeproj -scheme Pruebas -destination "id=$D" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- 2>&1 | tee todo.txt | grep -E "PRUEBA|error:|TEST |Test Case" | tee resumen.txt
+      - if: always()
+        run: (echo '```'; cat resumen.txt; echo '```') >> "$GITHUB_STEP_SUMMARY"

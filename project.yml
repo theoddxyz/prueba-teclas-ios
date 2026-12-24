@@ -1,0 +1,19 @@
+name: Teclas
+options: { deploymentTarget: { iOS: "16.0" } }
+settings: { base: { SWIFT_VERSION: "5.0", TARGETED_DEVICE_FAMILY: "1,2", GENERATE_INFOPLIST_FILE: YES, CODE_SIGNING_ALLOWED: NO } }
+targets:
+  Teclas:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.example.teclas, INFOPLIST_KEY_UILaunchScreen_Generation: YES } }
+  Pruebas:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Pruebas]
+    dependencies: [{ target: Teclas }]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.example.teclas.pruebas, TEST_TARGET_NAME: Teclas } }
+schemes:
+  Pruebas:
+    build: { targets: { Teclas: all, Pruebas: [test] } }
+    test: { targets: [Pruebas] }
